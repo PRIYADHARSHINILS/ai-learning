@@ -90,3 +90,20 @@ print(np.mean(data, axis=1))
 print(np.max(data))
 print(np.min(data, axis=0))
 
+
+import numpy as np
+
+print("Matrix Multiplication >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
+AM = np.array([
+    [2, 3],
+    [4, 5]
+])
+
+BM = np.array([
+    [1, 2],
+    [3, 4]
+])
+
+print(AM*BM)    #Element Wise matrix Multiplication
+print(AM@BM)    #Actual Matrix Multiplication, We frequently use this
+
