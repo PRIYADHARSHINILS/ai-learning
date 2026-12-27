@@ -1,0 +1,64 @@
+#Age	Studyhours	Exam result
+#20     5	       80
+#22	    6	       85
+#25	    8	       90
+#21	   4	       70
+ #Given Data Set
+
+
+
+import numpy as np
+
+data = np.array([
+    [2,	60,	50],
+    [4,	70,	60],
+    [5,	80,	70],
+    [7,	85,	80],
+    [9,	95,	90]
+])
+
+print("Printing the Array", data)
+print("Shape of Array", data.shape)
+
+print("Dimesnsion of Array", data.ndim)
+
+X = data[:, :2]
+y = data[:, 2]
+
+print("Features:", X)
+print("Labels:", y)
+
+print("X Shape:", X.shape)
+print("y Shape:", y.shape)
+
+
+X_min = X.min(axis=0)
+X_max = X.max(axis=0)
+
+X_scaled = (X - X_min) / (X_max - X_min)
+
+print("Minimum:", X_min)
+print("Maximum:", X_max)
+print("Normalized Features:")
+print(X_scaled)
+
+print("Neural Network Calculations using NumPy")
+weights = np.array([0.4, 0.6])
+bias = 0.5
+
+print("Weights:", weights)
+print("Bias:", bias)
+
+weighted_sum = np.dot(X_scaled, weights)
+print("weighted Sum", weighted_sum)
+
+output = weighted_sum + bias
+print("Activation_Function", output)
+activation_output = np.maximum(0, output)
+
+print("Final Activation Output:", activation_output)
+
+print("\nStudent Performance Scores")
+
+for i, score in enumerate(activation_output):
+    print(f"Student {i+1}: {score:.4f}")
